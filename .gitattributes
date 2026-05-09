@@ -1,0 +1,2 @@
+gradlew linguist-language=Shell
+backend/gradlew eol=lf

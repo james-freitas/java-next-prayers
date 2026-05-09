@@ -1,0 +1,80 @@
+### Prayers API — REST Client (VS Code humao.rest-client)
+### Replace {{token}} after logging in.
+
+@base = http://localhost:8080
+@token = PASTE_YOUR_TOKEN_HERE
+
+### Health
+GET {{base}}/actuator/health
+
+### ── Auth ──────────────────────────────────────────────────────────────────
+
+### Signup
+POST {{base}}/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@prayers.app",
+  "password": "password123"
+}
+
+### Login  ← copy "token" from response into @token above
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@prayers.app",
+  "password": "password123"
+}
+
+### ── Persons ────────────────────────────────────────────────────────────────
+
+### List persons
+GET {{base}}/persons
+Authorization: Bearer {{token}}
+
+### Create person
+POST {{base}}/persons
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "João Costa",
+  "description": "Amigo próximo",
+  "avatar_color": "#10b981"
+}
+
+### Delete person (replace ID)
+DELETE {{base}}/persons/PERSON_ID_HERE
+Authorization: Bearer {{token}}
+
+### ── Reasons ────────────────────────────────────────────────────────────────
+
+### Add reason (replace person_id)
+POST {{base}}/persons/reasons
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "person_id": "PERSON_ID_HERE",
+  "title": "Emprego",
+  "description": "Buscando uma nova oportunidade"
+}
+
+### ── Prayers ────────────────────────────────────────────────────────────────
+
+### List prayers
+GET {{base}}/prayers
+Authorization: Bearer {{token}}
+
+### Register prayer (reason_id is optional)
+POST {{base}}/prayers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "person_id": "PERSON_ID_HERE",
+  "reason_id": null,
+  "notes": "Orei pela saúde e pela paz de João."
+}

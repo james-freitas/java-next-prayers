@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  devcontainer:
+    image: mcr.microsoft.com/devcontainers/java:17-bookworm
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/prayers
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: prayers
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: dev-jwt-secret-at-least-32-chars-change-in-prod
+      FRONTEND_URL: http://localhost:3000
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: dev-nextauth-secret-change-in-production
+      BACKEND_URL: http://localhost:8080
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - prayers-net
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: prayers
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d prayers"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - prayers-net
+
+volumes:
+  postgres-data:
+
+networks:
+  prayers-net:
+    driver: bridge

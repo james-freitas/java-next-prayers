@@ -1,0 +1,63 @@
+{
+  "name": "Prayers — Java + Next.js",
+
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspace",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+
+  "forwardPorts": [3000, 8080, 5432],
+  "portsAttributes": {
+    "3000": { "label": "Next.js Frontend", "onAutoForward": "openBrowser" },
+    "8080": { "label": "Spring Boot API" },
+    "5432": { "label": "PostgreSQL" }
+  },
+
+  "postCreateCommand": "curl -sL https://github.com/gradle/gradle/raw/v8.8.0/gradle/wrapper/gradle-wrapper.jar -o /workspace/backend/gradle/wrapper/gradle-wrapper.jar && chmod +x /workspace/backend/gradlew && cd /workspace/backend && ./gradlew dependencies --no-daemon && cd /workspace/frontend && npm install",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-spring-boot",
+        "vscjava.vscode-gradle",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-typescript-next",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "bradlc.vscode-tailwindcss",
+        "humao.rest-client",
+        "rangav.vscode-thunder-client",
+        "christian-kohler.path-intellisense",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "[java]": {
+          "editor.defaultFormatter": "redhat.java"
+        },
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "spring-boot.ls.java.home": "/usr/local/sdkman/candidates/java/current",
+        "editor.tabSize": 2,
+        "sqltools.connections": [
+          {
+            "name": "Prayers DB",
+            "driver": "PostgreSQL",
+            "host": "db",
+            "port": 5432,
+            "database": "prayers",
+            "username": "postgres",
+            "password": "postgres"
+          }
+        ]
+      }
+    }
+  }
+}
